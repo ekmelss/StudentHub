@@ -1,0 +1,9 @@
+<%-- The app shell: side menu (computer), small header (phone). Every page after login starts with this. --%>
+<%@ include file="/WEB-INF/views/common/head.jspf" %>
+<c:set var="avStyle"><c:if test="${not empty me.photoUrl}">background-image:url('${ctx}/${me.photoUrl}');color:transparent</c:if></c:set>
+<div class="shell"><aside class="rail"><div class="brand"><img class="blogo" src="${ctx}/assets/logo.png?v=2" alt="StudentHub UiTM" width="480" height="359"></div>
+<div class="me"><div class="av" style="${avStyle}">${fn:escapeXml(me.initials)}</div><div><b>${fn:escapeXml(me.name)}</b><small>${fn:escapeXml(me.subtitle)}</small></div></div>
+<nav class="nav"><c:set var="lastGroup" value=""/><c:forEach var="n" items="${nav}"><c:if test="${navGrouped and n.group ne lastGroup}"><div class="navh">${n.group}</div><c:set var="lastGroup" value="${n.group}"/></c:if><button type="button" data-href="${n.path}" class="${view eq n.key ? 'on' : ''}"><t:ic n="${n.icon}"/>${n.label}<c:if test="${n.badge gt 0}"><span class="badge">${n.badge}</span></c:if></button></c:forEach></nav>
+<form method="post" action="${ctx}/logout" class="out">${CS}<button class="btn g" style="border-color:#ffffff30;color:#e1efe5;width:100%" type="submit"><t:ic n="out"/>Log out</button></form></aside>
+<header class="mhead"><div class="brand"><img class="blogo" src="${ctx}/assets/logo.png?v=2" alt="StudentHub UiTM" width="480" height="359"></div><span class="sp"></span><button type="button" class="av mav" data-open="acct" aria-label="Account: ${fn:escapeXml(me.name)}" style="${avStyle}">${fn:escapeXml(me.initials)}</button></header>
+<main class="main">

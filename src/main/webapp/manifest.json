@@ -1,0 +1,16 @@
+{
+  "name": "StudentHub UiTM Tapah",
+  "short_name": "StudentHub",
+  "description": "Food orders, runners, student drivers and vendors at UiTM Tapah.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b130e",
+  "theme_color": "#123622",
+  "icons": [
+    {"src": "assets/sh-icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/sh-icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/sh-icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

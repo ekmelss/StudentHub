@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>StudentHub flow</title>
+<style>body{margin:0;background:#fff;font-family:Arial,sans-serif}#d{padding:16px;display:inline-block}</style>
+<script src="node_modules/mermaid/dist/mermaid.min.js"></script></head>
+<body><div id="d"><pre class="mermaid">
+flowchart LR
+  IDX["index.jsp"] --> LOGIN["Login page<br/>(3D campus)"]
+  LOGIN -->|"Create an account"| REG["Register<br/>Student / Runner / Driver / Vendor"]
+  REG --> OTP["Verify email<br/>(6-digit code)"]
+  OTP --> LOGIN
+  LOGIN -->|"Forgot password"| FP["Forgot / Reset password"]
+  FP --> LOGIN
+  LOGIN --> ROLE{"Role?"}
+
+  ROLE -->|Student| FOOD["Food<br/>(stalls, filters)"]
+  FOOD --> STALL["Stall menu + Cart"]
+  STALL --> CK["Checkout<br/>(delivery / pickup, discount)"]
+  CK --> PAY["Payment<br/>(ToyyibPay / test)"]
+  PAY --> ORD["My orders<br/>(live tracking, cancel)"]
+  FOOD --> DRV["Drivers directory"]
+
+  ROLE -->|Runner| JOBS["Jobs<br/>(accept, pick up, spot-check, deliver)"]
+  JOBS --> EARN["Earnings dashboard"]
+
+  ROLE -->|Driver| LIST["My listing<br/>(details, pay fee, availability)"]
+
+  ROLE -->|Vendor| VORD["Orders<br/>(kanban: New → Ready)"]
+  VORD --> MENU["Menu (CRUD)"]
+  VORD --> STORE["Storefront + plan"]
+  VORD --> SALES["Sales dashboard + CSV"]
+  VORD --> HYG["Hygiene verification"]
+
+  ROLE -->|Admin| STATS["Overview dashboard<br/>(KPI, charts, refunds, discount codes)"]
+  STATS --> VER["Verify users"]
+  STATS --> REP["Reports"]
+  STATS --> ACC["Accounts<br/>(warn, suspend, delete)"]
+
+  ORD -.-> PROF["Profile<br/>(edit, photo, password, apply role)"]
+  JOBS -.-> PROF
+  VORD -.-> PROF
+  PROF --> OUT["Log out"]
+  OUT --> LOGIN
+
+  classDef role fill:#ffbf2e,stroke:#a77a00,color:#1b1b1b
+  classDef page fill:#e8f3ec,stroke:#2c7a4f,color:#10301f
+  classDef start fill:#ff6b4a,stroke:#b33c22,color:#ffffff
+  class ROLE role
+  class IDX,LOGIN start
+  class REG,OTP,FP,FOOD,STALL,CK,PAY,ORD,DRV,JOBS,EARN,LIST,VORD,MENU,STORE,SALES,HYG,STATS,VER,REP,ACC,PROF,OUT page
+</pre></div>
+<script>mermaid.initialize({startOnLoad:true,theme:'base',flowchart:{curve:'basis',nodeSpacing:28,rankSpacing:46},themeVariables:{fontFamily:'Arial',fontSize:'15px',lineColor:'#355e46'}});</script>
+</body></html>

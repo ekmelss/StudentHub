@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>StudentHub ERD</title>
+<style>body{margin:0;background:#fff;font-family:Arial,sans-serif}#d{padding:16px;display:inline-block}</style>
+<script src="node_modules/mermaid/dist/mermaid.min.js"></script></head>
+<body><div id="d"><pre class="mermaid">
+erDiagram
+  USERS ||--o| VENDORS : "owns"
+  USERS ||--o| DRIVERS : "lists as"
+  USERS ||--o{ ORDERS : "places (student)"
+  USERS |o--o{ ORDERS : "delivers (runner)"
+  VENDORS ||--o{ MENU_ITEMS : "offers"
+  VENDORS ||--o{ ORDERS : "receives"
+  ORDERS ||--|{ ORDER_ITEMS : "contains"
+  MENU_ITEMS ||--o{ ORDER_ITEMS : "appears in"
+  ORDERS ||--|{ ORDER_HISTORY : "tracks"
+  ORDERS ||--o| SPOT_CHECKS : "checked by"
+  DISCOUNTS |o--o{ ORDERS : "applied to"
+  USERS ||--o{ PAYMENTS : "makes"
+  USERS ||--o{ CONTACTS : "contacts"
+  DRIVERS ||--o{ CONTACTS : "is contacted"
+  USERS ||--o{ VERIFY_REQUESTS : "applies"
+  USERS ||--o{ FILES : "uploads"
+  USERS ||--o{ ADMIN_LOG : "acts (admin)"
+
+  USERS {
+    int id PK
+    enum type
+    varchar name
+    varchar email UK
+    varchar pass_hash
+    varchar matric UK
+    varchar phone
+    enum status
+    varchar runner_status
+    varchar driver_status
+    datetime created_at
+  }
+  VENDORS {
+    int id PK
+    int user_id FK
+    varchar name
+    varchar cat
+    enum zone
+    varchar location
+    tinyint is_open
+    varchar ver_status
+    datetime sub_until
+  }
+  MENU_ITEMS {
+    int id PK
+    int vendor_id FK
+    varchar name
+    varchar cat
+    decimal price
+    varchar photo
+    enum status
+  }
+  ORDERS {
+    int id PK
+    int student_id FK
+    int vendor_id FK
+    int runner_id FK
+    varchar disc_code FK
+    enum mode
+    varchar status
+    decimal subtotal
+    decimal fee
+    decimal total
+    char delivery_code
+    datetime created_at
+  }
+  ORDER_ITEMS {
+    int id PK
+    int order_id FK
+    int item_id FK
+    decimal price
+    smallint qty
+    varchar note
+  }
+  ORDER_HISTORY {
+    int id PK
+    int order_id FK
+    varchar status
+    datetime at
+  }
+  SPOT_CHECKS {
+    int id PK
+    int order_id FK
+    int vendor_id FK
+    int runner_id FK
+    tinyint yes_count
+  }
+  DISCOUNTS {
+    varchar code PK
+    enum type
+    decimal value
+    decimal min_spend
+    datetime expires
+  }
+  PAYMENTS {
+    int id PK
+    int user_id FK
+    enum purpose
+    int ref_id
+    decimal amount
+    varchar status
+    varchar gateway
+  }
+  DRIVERS {
+    int id PK
+    int user_id FK
+    enum vehicle
+    varchar plate
+    varchar area
+    tinyint avail
+    datetime until
+  }
+  CONTACTS {
+    int id PK
+    int student_id FK
+    int driver_id FK
+    varchar channel
+  }
+  VERIFY_REQUESTS {
+    int id PK
+    int user_id FK
+    varchar type
+    varchar status
+    varchar reason
+  }
+  FILES {
+    int id PK
+    int owner_id FK
+    varchar kind
+    varchar path
+    varchar mime
+  }
+  ADMIN_LOG {
+    int id PK
+    int admin_id FK
+    varchar action
+    varchar reason
+  }
+</pre></div>
+<script>mermaid.initialize({startOnLoad:true,theme:'base',er:{layoutDirection:'LR',minEntityWidth:110,entityPadding:10,fontSize:13},themeVariables:{primaryColor:'#e8f3ec',primaryBorderColor:'#2c7a4f',lineColor:'#355e46',fontFamily:'Arial',tertiaryColor:'#ffffff'}});</script>
+</body></html>

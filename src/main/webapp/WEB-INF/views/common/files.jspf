@@ -1,0 +1,4 @@
+<%-- Uploaded files as cards (set files). --%>
+<c:set var="fl" value="${not empty vr ? vr.files : rep.files}"/>
+<c:choose><c:when test="${not empty fl}"><div class="docs"><c:forEach var="f" items="${fl}"><a href="${ctx}/${f.url}" target="_blank" rel="noopener"><c:choose><c:when test="${f.image}"><img src="${ctx}/${f.url}" alt="${fn:escapeXml(f.label)}" loading="lazy"></c:when><c:otherwise><span class="pdf">PDF</span></c:otherwise></c:choose><b style="font-size:14px">${fn:escapeXml(empty f.label ? 'Evidence' : f.label)}</b><small style="display:block">${fn:escapeXml(f.origName)}</small></a></c:forEach></div></c:when>
+<c:otherwise><p class="mut">No files attached.</p></c:otherwise></c:choose>

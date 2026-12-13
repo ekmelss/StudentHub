@@ -1,0 +1,10 @@
+<%-- Last part of every page: tooltip, dialog layer, messages (toasts), 3D campus data and scripts. --%>
+<div id="tip"></div>
+<div id="mroot" hidden></div>
+<div id="toasts" aria-live="polite"><c:forEach var="m" items="${sessionScope.toasts}"><div class="toast ${m.kind}">${fn:escapeXml(m.text)}</div></c:forEach></div><c:remove var="toasts" scope="session"/>
+<c:if test="${not empty worldJson}"><script type="application/json" id="world-data">${worldJson}</script>
+<script src="${ctx}/assets/vendor/three.min.js"></script>
+<script src="${ctx}/assets/world.js?v=3"></script></c:if>
+<script src="${ctx}/assets/app.js?v=3"></script>
+</body>
+</html>

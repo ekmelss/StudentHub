@@ -1,0 +1,38 @@
+<%-- My orders (module c: read, cancel, pay, rate). The selected order refreshes by itself. --%>
+<%@ include file="/WEB-INF/views/common/top.jspf" %>
+<c:choose><c:when test="${empty orders}"><div class="top"><h1>My orders</h1></div><div class="card empty"><t:ic n="orders"/><h3>You have no orders yet</h3><button type="button" class="btn" data-href="/food">Find food</button></div></c:when>
+<c:otherwise><c:set var="o" value="${order}"/>
+<div class="top"><h1>My orders</h1></div>
+<div class="live" data-change="${o.code}: ${o.status}${o.status eq 'Completed' ? '. Enjoy your meal!' : ''}">
+<div class="split"><div class="ol"><c:forEach var="x" items="${orders}"><button type="button" class="oi ${x.id eq o.id ? 'on' : ''}" data-href="/orders?id=${x.id}"><div class="row"><b>${fn:escapeXml(x.vendorName)}</b><span class="sp"></span><t:chip s="${x.status}"/></div><small>${x.code} · ${sh:fD(x.time)}, ${sh:fT(x.time)} · <span class="num">${sh:rm(x.total)}</span></small></button></c:forEach></div>
+<section><div class="stage track"><div class="ov ovt"><div class="glass"><h2>${o.status eq 'On the Way' ? 'Your runner is on the way' : o.status eq 'Pending Payment' ? 'Waiting for payment' : o.status}</h2><p class="mut">${o.code} · ${fn:escapeXml(o.vendorName)} → ${o.delivery ? fn:escapeXml(o.locName) : 'Self pickup'}</p></div></div></div>
+<div class="lay"><div class="card" id="tl"><c:choose>
+<c:when test="${o.status eq 'Cancelled'}"><h3>Cancelled</h3><p class="mut">${fn:escapeXml(empty o.cancelReason ? 'This order was cancelled.' : o.cancelReason)} <c:if test="${o.paid}">A refund of ${sh:rm(o.total)} goes back to you. The administrator processes refunds.</c:if></p></c:when>
+<c:when test="${o.awaitingPayment}"><h3>${o.status eq 'Unpaid' ? 'Payment failed' : 'Waiting for payment'}</h3><p class="mut">The vendor sees this order only after payment. Unpaid orders expire after one hour.</p></c:when>
+<c:when test="${o.status eq 'Expired'}"><h3>Expired</h3><p class="mut">This order was not paid within one hour.</p></c:when>
+<c:when test="${o.status eq 'Delivery Issue'}"><h3>Delivery issue</h3><p class="mut">Your runner could not reach you at ${fn:escapeXml(o.dropOff)}. The administrator has been told and will contact you.</p></c:when>
+<c:otherwise><h3 style="margin-bottom:10px">Order status</h3><div class="tl"><c:forEach var="s" items="${o.timeline}"><div class="${s.state}"><i><c:if test="${s.state eq 'done'}"><t:ic n="check"/></c:if></i><span>${s.name}</span><small class="num">${s.time}</small></div></c:forEach></div></c:otherwise>
+</c:choose></div>
+<div class="card stk"><div><c:forEach var="i" items="${o.items}"><div class="row"><span>${i.qty} × ${fn:escapeXml(i.name)}<c:if test="${not empty i.note}"> <small>(${fn:escapeXml(i.note)})</small></c:if></span><span class="sp"></span><span class="num">${sh:rm(i.lineTotal)}</span></div></c:forEach></div>
+<div class="sum" style="margin:0"><div><span>Delivery fee</span><span class="num">${sh:rm(o.fee)}</span></div><c:if test="${o.discount gt 0}"><div><span>Discount</span><span class="num">−${sh:rm(o.discount)}</span></div></c:if><div class="tot"><span>${o.paid ? 'Paid' : 'Total'}</span><span class="num">${sh:rm(o.total)}</span></div></div>
+<c:if test="${o.awaitingPayment}"><div class="row"><form method="post" action="${ctx}/orders" class="inl">${CS}<input type="hidden" name="id" value="${o.id}"><button class="btn" type="submit" name="op" value="pay">Pay ${sh:rm(o.total)}</button></form><button type="button" class="btn g" data-open="cancel">Cancel order</button></div></c:if>
+<c:if test="${o.delivery and o.paid and not o.finished}"><div><small>Delivery code. Give it to your runner at drop-off.</small><div class="code">${o.deliveryCode}</div></div></c:if>
+<c:choose><c:when test="${not empty o.runnerName and o.status ne 'Cancelled'}"><div class="row"><div class="av" style="width:36px;height:36px">${sh:initials(o.runnerName)}</div><div><b>${fn:escapeXml(o.runnerName)}</b><small style="display:block">Runner<c:if test="${not empty o.runnerPhone and not o.finished}"> · <a href="tel:${sh:tel(o.runnerPhone)}">${fn:escapeXml(o.runnerPhone)}</a></c:if></small></div></div></c:when>
+<c:when test="${o.delivery and (o.status eq 'Accepted' or o.status eq 'Preparing' or o.status eq 'Ready')}"><small>Looking for a runner…</small></c:when></c:choose>
+<c:if test="${o.status eq 'Placed'}"><button type="button" class="btn g" data-open="cancel">Cancel order</button></c:if>
+<c:if test="${o.status eq 'Completed'}"><c:choose><c:when test="${o.rated}"><p>You rated this order ${sh:repeat('★', o.myRating ne null ? o.myRating : 5)}</p></c:when><c:when test="${o.canRate}"><button type="button" class="btn y" data-open="rate"><t:ic n="star"/>Rate order</button></c:when><c:otherwise><small>The rating period for this order has ended.</small></c:otherwise></c:choose></c:if>
+<c:if test="${o.paid}"><button type="button" class="btn g s" data-open="reportFS"><t:ic n="flag"/>Report food safety issue</button></c:if>
+</div></div></section></div></div>
+
+<t:dlg name="cancel" title="Cancel this order?"><p>${o.code} will be cancelled<c:if test="${o.paid}"> and ${sh:rm(o.total)} refunded to you</c:if>.</p><form method="post" action="${ctx}/orders" class="row">${CS}<input type="hidden" name="id" value="${o.id}"><button class="btn" type="submit" name="op" value="cancel">Cancel order</button><button class="btn g" type="button" data-close>Keep order</button></form></t:dlg>
+<c:if test="${o.canRate}"><t:dlg name="rate" title="Rate order ${o.code}"><form method="post" action="${ctx}/orders" class="stk">${CS}<input type="hidden" name="id" value="${o.id}"><input type="hidden" name="op" value="rate">
+<div><b>${fn:escapeXml(o.vendorName)}</b><div class="stars"><input type="hidden" name="v" value="${fn:escapeXml(param.v)}"><c:forEach var="n" begin="1" end="5"><button type="button" data-v="${n}" class="${n le param.v ? 'on' : ''}" aria-label="${n} stars"><t:ic n="star"/></button></c:forEach></div></div>
+<c:if test="${o.runnerId ne null}"><div><b>Runner, ${fn:escapeXml(o.runnerName)}</b><div class="stars"><input type="hidden" name="r" value="${fn:escapeXml(param.r)}"><c:forEach var="n" begin="1" end="5"><button type="button" data-v="${n}" class="${n le param.r ? 'on' : ''}" aria-label="${n} stars"><t:ic n="star"/></button></c:forEach></div></div></c:if>
+<label>Comment (optional)<textarea name="c" maxlength="300">${fn:escapeXml(param.c)}</textarea></label><t:err d="rate"/><div class="row"><button class="btn" type="submit">Submit rating</button><button class="btn g" type="button" data-close>Later</button></div></form></t:dlg></c:if>
+<t:dlg name="reportFS" title="Report food safety issue"><form method="post" action="${ctx}/report" enctype="multipart/form-data" class="stk">${CS}<input type="hidden" name="kind" value="food"><input type="hidden" name="id" value="${o.vendorId}"><input type="hidden" name="oid" value="${o.code}"><input type="hidden" name="back" value="/orders?id=${o.id}"><p class="mut">About <b style="color:var(--ink)">${fn:escapeXml(o.vendorName)}</b> · order ${o.code}. The vendor will not see who reported.</p>
+<label>Category<select name="cat"><option value="">Choose one</option><c:forEach var="x" items="${cat.foodReportCats}"><option>${x}</option></c:forEach></select></label>
+<label>Description<textarea name="desc" maxlength="800" placeholder="What happened?"></textarea></label>
+<label>Photos, up to 3 (optional)<input type="file" name="ph" accept="image/png,image/jpeg" multiple></label><button class="btn" type="submit">Submit report</button></form></t:dlg>
+</c:otherwise></c:choose>
+<%@ include file="/WEB-INF/views/common/bottom.jspf" %>
+<%@ include file="/WEB-INF/views/common/end.jspf" %>

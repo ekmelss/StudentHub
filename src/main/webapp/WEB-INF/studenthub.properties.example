@@ -1,0 +1,52 @@
+# StudentHub UiTM Tapah: settings
+# Edit this file in Eclipse, save, then restart Tomcat (Servers tab > Restart).
+# Read once by com.studenthub.util.AppListener when the app starts.
+
+# ---------- MySQL ----------
+# The database is created automatically on the first start (tables from WEB-INF/sql/schema.sql).
+# It starts empty: only the administrator account below. There is no sample data.
+db_host=localhost
+db_port=3306
+db_name=studenthub_mvc
+db_user=root
+# Your MySQL password (service MySQL80).
+db_pass=your-mysql-password
+
+# ---------- First administrator ----------
+# Created once, on the first start, when the database has no administrator.
+admin_name=Administrator
+admin_email=admin@studenthub.local
+admin_password=ChangeMe12345
+
+# ---------- Site ----------
+app_name=StudentHub
+# Students must register with this email domain. Leave empty to allow any email.
+student_domain=@student.uitm.edu.my
+# Folder for uploaded photos and documents. Empty = C:\Users\<you>\StudentHub-mvc-data
+data_dir=
+# Full address of the site, used in password reset links and ToyyibPay. Empty = worked out from the request.
+base_url=
+
+# ---------- Email ----------
+# Verification codes and reset links are emailed. Without smtp_host they are printed in the Tomcat console.
+# Gmail: smtp_host=smtp.gmail.com, smtp_port=587, smtp_user=<your gmail>, smtp_pass=<16-letter app password>
+smtp_host=
+smtp_port=587
+smtp_user=
+smtp_pass=
+mail_from=
+# true = also show the verification code and reset link on screen (handy when there is no email server).
+dev_show_codes=true
+
+# ---------- Payments ----------
+# demo      : a test payment screen, no money moves
+# toyyibpay : real FPX payments through ToyyibPay
+pay_mode=demo
+toyyib_secret=
+toyyib_category=
+toyyib_sandbox=true
+
+# ---------- Commission (share kept by StudentHub) ----------
+# runner_commission: share of the delivery fee · vendor_commission: share of the food price
+runner_commission=0.05
+vendor_commission=0.03

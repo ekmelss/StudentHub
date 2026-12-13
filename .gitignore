@@ -1,0 +1,18 @@
+# Local settings with passwords: copy studenthub.properties.example instead
+src/main/webapp/WEB-INF/studenthub.properties
+
+# Build output
+build/
+bin/
+target/
+*.class
+
+# Course documents and local notes (kept out of the public code repository)
+docs/StudentHub-Proposal.*
+PANDUAN.md
+
+# Office lock files, OS and editor files
+~$*
+.DS_Store
+Thumbs.db
+*.log

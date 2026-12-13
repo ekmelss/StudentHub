@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EL functions for the JSP views: ${sh:rm(order.total)}, ${sh:fT(o.time)} ... (implemented in com.studenthub.util.Fmt) -->
+<taglib xmlns="https://jakarta.ee/xml/ns/jakartaee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-jsptaglibrary_3_0.xsd"
+        version="3.0">
+  <tlib-version>1.0</tlib-version>
+  <short-name>sh</short-name>
+  <uri>http://studenthub/functions</uri>
+  <function><name>rm</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String rm(double)</function-signature></function>
+  <function><name>money2</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String money2(double)</function-signature></function>
+  <function><name>chipClass</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String chipClass(java.lang.String)</function-signature></function>
+  <function><name>initials</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String initials(java.lang.String)</function-signature></function>
+  <function><name>fD</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String fD(long)</function-signature></function>
+  <function><name>fDY</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String fDY(long)</function-signature></function>
+  <function><name>fT</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String fT(long)</function-signature></function>
+  <function><name>ymd</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String ymd(long)</function-signature></function>
+  <function><name>today</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String today()</function-signature></function>
+  <function><name>now</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>long now()</function-signature></function>
+  <function><name>orderCode</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String orderCode(int)</function-signature></function>
+  <function><name>pct</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String pct(double)</function-signature></function>
+  <function><name>tel</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String tel(java.lang.String)</function-signature></function>
+  <function><name>wa</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String wa(java.lang.String)</function-signature></function>
+  <function><name>icon</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String icon(java.lang.String)</function-signature></function>
+  <function><name>repeat</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String repeat(java.lang.String, int)</function-signature></function>
+  <function><name>art</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.util.List art(java.lang.String)</function-signature></function>
+  <function><name>countdown</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>java.lang.String countdown(long)</function-signature></function>
+  <function><name>has</name><function-class>com.studenthub.util.Fmt</function-class><function-signature>boolean has(java.util.Collection, java.lang.Object)</function-signature></function>
+</taglib>

@@ -1,0 +1,19 @@
+<%-- End of the app shell: phone tab bar, the More and Account sheets, the test payment dialog. --%>
+<footer class="foot">StudentHub UiTM Tapah</footer></main>
+<nav class="tabbar" aria-label="Main"><c:forEach var="n" items="${tabMain}"><button type="button" data-href="${n.path}" class="${view eq n.key ? 'on' : ''}" aria-current="${view eq n.key ? 'page' : 'false'}"><t:ic n="${n.icon}"/><span>${n.shortLabel}</span><c:if test="${n.badge gt 0}"><span class="badge">${n.badge}</span></c:if></button></c:forEach><c:if test="${not empty tabMore}"><button type="button" data-open="more" class="${moreOn ? 'on' : ''}"><t:ic n="list"/><span>More</span><c:if test="${moreBadge gt 0}"><span class="badge">${moreBadge}</span></c:if></button></c:if></nav></div>
+
+<c:if test="${not empty tabMore}"><t:dlg name="more" title="More"><div class="sheetnav"><c:forEach var="n" items="${tabMore}"><button type="button" data-href="${n.path}" class="${view eq n.key ? 'on' : ''}"><t:ic n="${n.icon}"/><span>${n.label}</span><c:if test="${n.badge gt 0}"><span class="badge">${n.badge}</span></c:if></button></c:forEach><form method="post" action="${ctx}/logout" class="inl">${CS}<button type="submit"><t:ic n="out"/><span>Log out</span></button></form></div></t:dlg></c:if>
+
+<t:dlg name="acct" title="Account"><div class="row"><div class="av" style="width:56px;height:56px;border-radius:18px;font-size:20px;${avStyle}">${fn:escapeXml(me.initials)}</div><div><b>${fn:escapeXml(me.name)}</b><small style="display:block">${fn:escapeXml(me.email)}</small></div></div><div class="sheetnav"><button type="button" data-href="/profile"><t:ic n="user"/><span>Profile</span></button><button type="button" class="inst" data-install hidden><t:ic n="phone"/><span>Add to Home Screen</span></button><form method="post" action="${ctx}/logout" class="inl">${CS}<button type="submit"><t:ic n="out"/><span>Log out</span></button></form></div></t:dlg>
+
+<t:dlg name="a2hs" title="Add to Home Screen"><div class="a2steps"><img src="${ctx}/assets/sh-icon-180.png" alt="" class="a2icon"><ol>
+<li><span>1</span><div>Open this page in <b>Safari</b>.</div></li>
+<li><span>2</span><div>Tap the <b>Share</b> button <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M8 7l4-4 4 4 M6 11H5v10h14V11h-1"/></svg> at the bottom of the screen.</div></li>
+<li><span>3</span><div>Scroll down and tap <b>Add to Home Screen</b>.</div></li>
+<li><span>4</span><div>Tap <b>Add</b>. StudentHub opens full screen, like an app.</div></li></ol></div><button type="button" class="btn" data-close style="width:100%">Got it</button></t:dlg>
+<template id="a2hs-t"><div id="a2hs" class="a2hs"><img src="${ctx}/assets/sh-icon-180.png" alt=""><div class="sp"><b>Install StudentHub</b><small>Add it to your home screen.</small></div><button type="button" class="btn s" data-install>Add</button><button type="button" class="x" data-a2no aria-label="Not now"><t:ic n="x"/></button></div></template>
+
+<%-- Test payment (pay_mode=demo): opened by ?pay=ID after an order, a listing fee or a vendor plan. --%>
+<c:if test="${not empty payment}"><t:dlg name="pay" title="Secure payment"><div class="gw"><small style="color:#cfe3d5">Test payment · no money is taken</small><div style="font-size:34px;font-weight:800" class="num">${sh:rm(payment.amount)}</div><small style="color:#cfe3d5">${fn:escapeXml(payment.title)}</small></div>
+<form method="post" action="${ctx}/pay" class="stk">${CS}<input type="hidden" name="pid" value="${payment.id}"><p class="mut">Payments are in test mode. The administrator turns on ToyyibPay (FPX) in studenthub.properties for real payments.</p>
+<div class="row"><button class="btn l" type="submit" name="result" value="Paid">Pay now</button><button class="btn g" type="submit" name="result" value="Cancelled">Cancel</button><span class="sp"></span><button class="lnk" type="submit" name="result" value="Failed">Simulate a declined payment</button></div></form></t:dlg></c:if>
