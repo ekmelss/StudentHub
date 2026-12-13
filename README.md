@@ -101,6 +101,29 @@ The database diagram is in [`docs/erd.png`](docs/erd.png) and the main flow is i
 4. Register another student, apply for the **runner** role, approve it, then accept and deliver the job with the student's 4-digit code.
 5. Rate the order as the student, or apply for the **driver** role and create a listing.
 
+## Tests
+
+JUnit 5 unit tests in [`src/test/java`](src/test/java) cover the utility classes: input checks, password hashing, formatting, settings, upload type checks, and the prices and statuses in the catalog. Many tests check a rule from the requirements, such as bcrypt cost 10, the RM5 / RM15 / RM40 listing fees and the order status timeline.
+
+| Test class | What it checks |
+|---|---|
+| `ValidatorTest` | Malaysian phone numbers, emails, dates, times, safe text cutting |
+| `PasswordUtilTest` | bcrypt hashing, password strength, random codes, SHA-256 |
+| `FmtTest` | Ringgit amounts, Malaysia time, order codes, WhatsApp links |
+| `CatalogTest` | Delivery fees, driver and vendor plans, order timelines, commission rates |
+| `AppConfigTest` | Settings defaults, trimming, booleans and numbers |
+| `UploadsTest` | File type detection from content, so a script renamed to `.jpg` is rejected |
+
+**In Eclipse:** right-click `src/test/java` and choose *Run As → JUnit Test*. The tests are not deployed to Tomcat.
+
+**From the command line** (with the [JUnit console launcher](https://central.sonatype.com/artifact/org.junit.platform/junit-platform-console-standalone) and the Jakarta Servlet API jar):
+
+```bash
+javac -d out/main -cp "servlet-api.jar:src/main/webapp/WEB-INF/lib/*" $(find src/main/java -name "*.java")
+javac -d out/test -cp "out/main:src/main/webapp/WEB-INF/lib/*:junit.jar" $(find src/test/java -name "*.java")
+java -jar junit.jar execute --class-path "out/test:out/main:servlet-api.jar:src/main/webapp/WEB-INF/lib/*" --scan-class-path out/test
+```
+
 ## Security
 
 - Passwords are stored as bcrypt hashes. Accounts lock for 15 minutes after 5 failed logins.
