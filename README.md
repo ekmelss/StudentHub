@@ -2,7 +2,6 @@
 
 <img src="src/main/webapp/assets/logo.png" alt="StudentHub logo" width="200">
 
-# StudentHub
 
 **Food delivery, runners and rides for UiTM Tapah students, in one campus app.**
 
